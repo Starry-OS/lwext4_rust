@@ -266,7 +266,7 @@ impl<Hal: SystemHal> InodeRef<Hal> {
     }
 
     pub fn set_len(&mut self, len: u64) -> Ext4Result<()> {
-        static EMPTY: [u8; 4096] = [0; 4096];
+        static mut EMPTY: [u8; 4096] = [0; 4096];
 
         let cur_len = self.size();
         if len < cur_len {
@@ -279,7 +279,9 @@ impl<Hal: SystemHal> InodeRef<Hal> {
             for block in old_blocks..new_blocks {
                 let (fblock, new_block) = self.append_inode_fblock()?;
                 assert_eq!(block, new_block);
-                self.write_bytes(fblock * block_size as u64, &EMPTY[..block_size as usize])?;
+                unsafe {
+                    self.write_bytes(fblock * block_size as u64, &EMPTY[..block_size as usize])?;
+                }
             }
 
             // Clear the last block extended part
@@ -288,10 +290,12 @@ impl<Hal: SystemHal> InodeRef<Hal> {
             let fblock = self.init_inode_fblock(old_last_block)?;
             assert!(fblock != 0, "fblock should not be zero");
             let length = block_size as usize - old_block_start;
-            self.write_bytes(
-                fblock * block_size as u64 + old_block_start as u64,
-                &EMPTY[..length],
-            )?;
+            unsafe {
+                self.write_bytes(
+                    fblock * block_size as u64 + old_block_start as u64,
+                    &EMPTY[..length],
+                )?;
+            }
 
             unsafe {
                 ext4_inode_set_size(self.inner.inode, len);
