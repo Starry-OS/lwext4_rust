@@ -117,7 +117,7 @@ checksum = "90ed8c1e510134f979dbc4f070f87d4313098b704861a105fe34231c70a3901c"
 
 [[package]]
 name = "lwext4_rust"
-version = "0.2.0"
+version = "0.3.1-preview.1"
 dependencies = [
  "bindgen",
  "log",
@@ -158,9 +158,9 @@ dependencies = [
 
 [[package]]
 name = "printf-compat"
-version = "0.2.1"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ccd7bb33c3c13016f1315e4e4c6ad1d0021ce575b1e254868f4330eab99e1b6"
+checksum = "8f6774deba7b969f90614d67c65be0e0c1232d4078332800d6e68a15ecc8a4f3"
 dependencies = [
  "bitflags",
  "itertools 0.14.0",
