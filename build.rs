@@ -63,6 +63,7 @@ fn generates_bindings_to_rust(mpath: &str, out_dir: &Path) {
         .wrap_unsafe_ops(true)
         // The input header we would like to generate bindings for.
         .header("c/wrapper.h")
+        .size_t_is_usize(false)
         //.clang_arg("--sysroot=/path/to/sysroot")
         .clang_arg(mpath)
         //.clang_arg("-I../../ulib/axlibc/include")
